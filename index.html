@@ -1,533 +1,710 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Proposal | Multi-Node Fleet Telematics & Cold Chain Vault</title>
+    <meta name="description" content="Fleet Telematics and Cold Chain IoT Project">
+    <title>Fleet Telematics & Cold Chain</title>
+
     <style>
-        /* Reset & Base Styles */
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #1e293b;
-            background-color: #f8fafc;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1c2b3d;
+            line-height: 1.7;
         }
 
-        /* Header & Hero Section */
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: #ffffff;
-            padding: 3rem 1.5rem;
-            text-align: center;
-            border-bottom: 4px solid #3b82f6;
-        }
-
-        .badge {
-            display: inline-block;
-            background-color: rgba(59, 130, 246, 0.25);
-            color: #93c5fd;
-            padding: 0.35rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            border: 1px solid rgba(147, 197, 253, 0.3);
-        }
-
-        header h1 {
-            font-size: 2.1rem;
-            max-width: 850px;
-            margin: 0 auto 1rem auto;
-            line-height: 1.3;
-            font-weight: 700;
-        }
-
-        .author {
-            font-size: 1.05rem;
-            color: #cbd5e1;
-        }
-
-        .author strong {
-            color: #ffffff;
-        }
-
-        /* Sticky Navigation */
-        nav {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0.75rem 1rem;
-            gap: 1.5rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 600;
-            font-size: 0.92rem;
-            transition: color 0.2s ease;
-        }
-
-        nav a:hover {
-            color: #2563eb;
-        }
-
-        /* Main Container & Cards */
-        main {
-            max-width: 960px;
-            margin: 2.5rem auto;
-            padding: 0 1.25rem;
-        }
-
-        section {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
-            border: 1px solid #e2e8f0;
-        }
-
-        h2 {
-            color: #0f172a;
-            font-size: 1.45rem;
-            margin-bottom: 1.25rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 2px solid #e2e8f0;
+        
+        .hero {
+            min-height: 440px;
+            padding: 80px 7%;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            color: white;
+            background: linear-gradient(120deg, #09172d, #102b49, #0e5367);
         }
 
-        h2 span {
-            color: #2563eb;
+        .hero-content {
+            max-width: 850px;
         }
 
-        p {
-            margin-bottom: 1rem;
-            color: #334155;
-        }
-
-        p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Architecture Steps */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        .step-card {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-top: 3px solid #2563eb;
-            border-radius: 8px;
-            padding: 1.15rem;
-        }
-
-        .step-number {
-            font-size: 0.8rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #2563eb;
-            margin-bottom: 0.35rem;
-        }
-
-        .step-card h3 {
-            font-size: 1.05rem;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-        }
-
-        .step-card p {
-            font-size: 0.92rem;
-            line-height: 1.5;
-        }
-
-        /* Visual Architecture Diagram */
-        .architecture-diagram {
-            background-color: #0f172a;
-            color: #e2e8f0;
-            padding: 1.5rem;
-            border-radius: 8px;
-            overflow-x: auto;
-            margin-top: 1.5rem;
-            border: 1px solid #1e293b;
-        }
-
-        .architecture-diagram pre {
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.88rem;
-            line-height: 1.4;
-            color: #38bdf8;
-            margin: 0;
-        }
-
-        /* Two-Column Requirements Grid */
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .req-box {
-            background-color: #f8fafc;
-            padding: 1.25rem;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .req-box h3 {
-            font-size: 1.1rem;
-            color: #1e3a8a;
-            margin-bottom: 0.85rem;
-        }
-
-        ul.clean-list {
-            list-style-position: inside;
-            color: #334155;
-        }
-
-        ul.clean-list li {
-            margin-bottom: 0.55rem;
-            padding-left: 0.25rem;
-        }
-
-        /* Deliverables List */
-        .deliverable-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-            background: #f8fafc;
-            padding: 1rem;
-            border-radius: 8px;
-            border-left: 4px solid #10b981;
-        }
-
-        .deliverable-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .check-icon {
-            color: #10b981;
+        .eyebrow {
+            color: #5ee2d0;
             font-weight: bold;
-            font-size: 1.1rem;
+            letter-spacing: 3px;
         }
 
-        /* Bill of Materials Table */
-        .table-wrapper {
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #55dbc9;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: #d3e2ef;
+            font-size: 18px;
+        }
+
+        .hero-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            color: white;
+            background: #16b8a6;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+    
+        .site-nav {
+            position: sticky;
+            top: 0;
+            background: #08172b;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            width: 92%;
+            margin: auto;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .brand span {
+            color: #55dbc9;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px;
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            background: #176b87;
+            border-radius: 5px;
+        }
+
+        
+        main {
+            width: 91%;
+            max-width: 1120px;
+            margin: 40px auto;
+        }
+
+        .intro-strip {
+            padding: 22px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: #e8faf5;
+        }
+
+        .intro-strip strong {
+            color: #123c4b;
+            font-size: 20px;
+        }
+
+        .content-section {
+            background: white;
+            padding: 30px;
+            margin: 22px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(15, 35, 58, 0.07);
+            scroll-margin-top: 90px;
+        }
+
+        .content-section h2 {
+            color: #123e56;
+            border-bottom: 1px solid #e4ebf1;
+            padding-bottom: 15px;
+        }
+
+        .content-section h3 {
+            color: #17627a;
+            margin-top: 25px;
+        }
+
+        .content-section p,
+        .content-section li {
+            color: #46586b;
+        }
+
+        .content-section li {
+            margin: 9px 0;
+        }
+
+        
+        .members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            counter-reset: member;
+        }
+
+        .members li {
+            counter-increment: member;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: #f7fafc;
+            border: 1px solid #e3edf2;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .members li::before {
+            content: counter(member, decimal-leading-zero);
+            padding: 8px;
+            color: #087e79;
+            background: #ddf7f1;
+            border-radius: 6px;
+        }
+
+        
+        .highlight {
+            margin-top: 20px;
+            padding: 18px;
+            background: #effbf8;
+            border-left: 4px solid #16b8a6;
+            border-radius: 8px;
+        }
+
+        
+        .steps {
+            list-style: none;
+            counter-reset: workstep;
+            padding: 0;
+        }
+
+        .steps li {
+            counter-increment: workstep;
+            padding: 15px 15px 15px 55px;
+            margin: 14px 0;
+            position: relative;
+            background: #fbfdfe;
+            border: 1px solid #e6edf2;
+            border-radius: 9px;
+        }
+
+        .steps li::before {
+            content: counter(workstep);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #176b87;
+            color: white;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        
+        .table-wrap {
             overflow-x: auto;
-            margin-top: 1rem;
         }
 
         table {
             width: 100%;
+            min-width: 650px;
             border-collapse: collapse;
-            text-align: left;
-            font-size: 0.95rem;
-        }
-
-        thead {
-            background-color: #1e3a8a;
-            color: #ffffff;
+            background: white;
         }
 
         th, td {
-            padding: 0.9rem 1rem;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 14px;
+            border: 1px solid #e4ebf1;
+            text-align: left;
+        }
+
+        th {
+            background: #123e56;
+            color: white;
         }
 
         tbody tr:nth-child(even) {
-            background-color: #f8fafc;
+            background: #f7fafc;
         }
 
-        tbody tr:hover {
-            background-color: #f1f5f9;
+        .total td {
+            color: #087e79;
+            background: #e5f8f3;
+            font-weight: bold;
         }
 
-        .total-row {
-            background-color: #eff6ff !important;
-            font-weight: 700;
-            color: #1e3a8a;
-            border-top: 2px solid #2563eb;
+        
+        .closing-note {
+            margin-top: 30px;
+            padding: 22px;
+            color: white;
+            background: linear-gradient(110deg, #102d49, #116579);
+            border-radius: 10px;
         }
 
-        /* Budget Notes Callout */
-        .budget-notes {
-            margin-top: 1.5rem;
-            background-color: #fefce8;
-            border: 1px solid #fde047;
-            border-left: 4px solid #eab308;
-            border-radius: 8px;
-            padding: 1.25rem;
-        }
-
-        .budget-notes h3 {
-            color: #854d0e;
-            font-size: 1.05rem;
-            margin-bottom: 0.6rem;
-        }
-
-        .budget-notes ul {
-            margin-left: 1.25rem;
-            color: #713f12;
-        }
-
-        .budget-notes li {
-            margin-bottom: 0.4rem;
-        }
-
-        /* Footer */
-        footer {
+        .site-footer {
+            padding: 25px;
             text-align: center;
-            padding: 2rem 1rem;
-            color: #64748b;
-            font-size: 0.9rem;
-            border-top: 1px solid #e2e8f0;
-            background-color: #ffffff;
-            margin-top: 3rem;
+            color: #b9cbd8;
+            background: #08172b;
         }
 
-        /* Print Optimization */
-        @media print {
-            nav { display: none; }
-            body { background: #ffffff; }
-            section { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
-            header { background: #1e3a8a; -webkit-print-color-adjust: exact; }
+        
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .members {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <div class="badge">IoT & Embedded Systems Project Proposal</div>
-        <h1>Multi-Node Fleet Telematics & Cold Chain Logistics Vault using ESP32 and Adafruit IO Cloud Platform</h1>
-        <p class="author">Submitted by: <strong>Group 1</strong></p>
+    
+    <header class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">SMART LOGISTICS • IoT PROJECT</span>
+
+            <h1>Fleet Telematics <span>& Cold Chain</span></h1>
+
+            <p class="hero-description">
+                A multi-node cargo monitoring and protection system
+                powered by ESP32, Bluetooth Low Energy, and the
+                Adafruit IO Cloud Platform.
+            </p>
+
+            <a class="hero-link" href="#introduction">
+                Explore the project ↓
+            </a>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="#objective">Objective & Abstract</a></li>
-            <li><a href="#problem">Problem Statement</a></li>
-            <li><a href="#architecture">System Architecture</a></li>
-            <li><a href="#requirements">Requirements</a></li>
-            <li><a href="#deliverables">Deliverables</a></li>
-            <li><a href="#bom">Bill of Materials</a></li>
-        </ul>
+    
+    <nav class="site-nav">
+        <div class="nav-inner">
+
+            <a class="brand" href="#">
+                FLEET<span>VAULT</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#members">Group Members</a>
+                <a href="#introduction">Introduction</a>
+                <a href="#objectives">Objectives</a>
+                <a href="#problem">Problem</a>
+                <a href="#working">Working Principle</a>
+                <a href="#requirements">Requirements</a>
+                <a href="#deliverables">Deliverables</a>
+                <a href="#budget">Budget</a>
+            </div>
+
+        </div>
     </nav>
 
     <main>
-        <!-- Section 1: Objective & Abstract -->
-        <section id="objective">
-            <h2><span>01.</span> Objective & Abstract</h2>
+
+        <div class="intro-strip">
+            <strong>Protecting every pallet, every mile.</strong>
             <p>
-                The objective of this project is to build an end-to-end, asset-level fleet telematics system that protects temperature-sensitive or high-value cargo during transit.
+                Monitor cargo conditions, detect risks early, and make
+                smarter decisions during transportation.
             </p>
-            <p>
-                The system utilizes a hub-and-spoke wireless topology. Low-power <strong>ESP32 Tag Nodes</strong> track pallet-level environment data (ambient temperature and spatial impact force) using a DHT11 sensor and ADXL345 accelerometer. An <strong>ESP32 Gateway Node</strong> intercepting this data processes it locally for immediate safety violations, and securely uploads the variables to an <strong>Adafruit IO Cloud Dashboard</strong> via Wi-Fi. This allows fleet managers to remotely monitor cargo stability, receive real-time alerts, and send control overrides back to the gateway.
-            </p>
+        </div>
+
+        
+        <section id="members" class="content-section">
+
+            <h2>Group Members</h2>
+
+            <ol class="members">
+                <li>Mugisha Bill Kevin</li>
+                <li>Precious Kayihura</li>
+                <li>Rachel Umuhoza</li>
+                <li>Iradukunda Deborah</li>
+                <li>Ishimwe Germaine</li>
+                <li>Thierry Uwumuremyi</li>
+            </ol>
+
         </section>
 
-        <!-- Section 2: Problem Statement -->
-        <section id="problem">
-            <h2><span>02.</span> Problem Statement</h2>
-            <p>
-                Global supply chains suffer severe financial losses annually due to spoiled pharmaceuticals, damaged logistics assets, and food spoilage in transit. Traditional fleet telematics systems only monitor the truck driver's cabin or a single point in a trailer, failing to track micro-climates or dropping incidents on individual pallets.
-            </p>
-            <p>
-                There is a critical market need for a scalable, low-cost, multi-sensor solution that monitors localized cargo states and bridges that data directly to cloud infrastructure for remote oversight.
-            </p>
-        </section>
+        
+        <section id="introduction" class="content-section">
 
-        <!-- Section 3: System Architecture -->
-        <section id="architecture">
-            <h2><span>03.</span> System Architecture & Working Principle</h2>
-            <p>The project is built inside the Arduino IDE ecosystem and functions in four sequential stages:</p>
+            <h2>Section 1: Introduction</h2>
 
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number">Stage 1</div>
-                    <h3>Data Ingestion (Spoke)</h3>
-                    <p>The Tag Node ESP32 samples environmental and motion data from the DHT11 and ADXL345 sensors via I2C and digital lines.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">Stage 2</div>
-                    <h3>Edge Communication</h3>
-                    <p>The Tag packages the readings into a secure 4-byte manufacturer data array and broadcasts it via Bluetooth Low Energy (BLE).</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">Stage 3</div>
-                    <h3>Gateway Processing (Hub)</h3>
-                    <p>The Gateway ESP32 passively scans for the specific BLE payload, verifies its signature, and runs edge-logic rules to flag threshold breaches.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number">Stage 4</div>
-                    <h3>Cloud & Control</h3>
-                    <p>The Gateway publishes values to Adafruit IO via Wi-Fi (MQTT/HTTP) for live charting, while an interactive dashboard switch sends remote triggers back to a cooling fan or buzzer relay.</p>
-                </div>
+            <p>
+                Transportation is an important part of our daily lives
+                because it helps move goods such as food, medicines,
+                and other valuable products from one place to another.
+                However, some of these products need special care
+                during transportation.
+            </p>
+
+            <p>
+                For example, medicines and fresh food can be damaged
+                when exposed to high temperatures, while fragile
+                products can break because of strong movements,
+                shocks, or accidental drops.
+            </p>
+
+            <p>
+                Our project, <strong>Multi-Node Fleet Telematics and
+                Cold Chain Logistics Vault using ESP32 and Adafruit IO
+                Cloud Platform</strong>, is designed to help solve
+                this problem by using Internet of Things (IoT)
+                technology.
+            </p>
+
+            <p>
+                In simple terms, our system works like a smart security
+                guard for goods being transported in a vehicle.
+                Small devices called <strong>ESP32 sensor nodes</strong>
+                are placed on different packages or pallets to monitor
+                their temperature and detect sudden movements or impacts.
+            </p>
+
+            <p>
+                The sensors collect information and send it wirelessly
+                using <strong>Bluetooth Low Energy (BLE)</strong> to
+                another ESP32 device called the <strong>Gateway</strong>.
+            </p>
+
+            <p>
+                The Gateway receives the information, checks whether
+                the goods are in safe conditions, and sends the data
+                through Wi-Fi to the <strong>Adafruit IO Cloud Dashboard</strong>.
+                This allows fleet managers to monitor the condition
+                of their goods remotely using a computer or smartphone.
+            </p>
+
+            <p>
+                The main purpose of this project is to help protect
+                sensitive goods, reduce losses, improve transportation
+                safety, and make it easier to monitor products while
+                they are on the move.
+            </p>
+
+            <div class="highlight">
+                <strong>In simple words:</strong>
+                Our project checks whether goods are staying at a safe
+                temperature and whether they are being shaken or
+                dropped during transportation.
             </div>
 
-            <div class="architecture-diagram">
-<pre>
-+------------------+                    +--------------------+                    +------------------+
-|   PALLET TAG     |                    |  CENTRAL GATEWAY   |                    |   ADAFRUIT IO    |
-|  (ESP32 Node 1)  |  --(BLE Broadcast) |   (ESP32 Node 2)   |  --(Wi-Fi / MQTT)  |  CLOUD PLATFORM  |
-|  * Temp Sensor   |====================>  * Data Filtering  |====================>  * Live Charts  |
-|  * Accelerometer |                    |  * Threshold Logic |<====================  * Remote Control |
-+------------------+                    +--------------------+  (Downstream Feed) +------------------+
-</pre>
-            </div>
         </section>
 
-        <!-- Section 4: Hardware & Software Requirements -->
-        <section id="requirements">
-            <h2><span>04.</span> Hardware & Software Requirements</h2>
-            <div class="two-col">
-                <div class="req-box">
-                    <h3>Hardware Components</h3>
-                    <ul class="clean-list">
-                        <li>2x ESP32 Development Boards (NodeMCU / ESP32 Dev Kit)</li>
-                        <li>1x DHT11 or DHT22 Temperature & Humidity Sensor</li>
-                        <li>1x ADXL345 3-Axis Digital Accelerometer</li>
-                        <li>1x 5V Relay Module or DC Cooling Fan / Buzzer</li>
-                        <li>Solderless Breadboard, Jumper Wires & Micro-USB Cables</li>
+        
+        <section id="objectives" class="content-section">
+
+            <h2>Section 2: Objectives and Abstract</h2>
+
+            <h3>The Main Objective</h3>
+
+            <p>
+                The main goal is to build a complete tracking and
+                protection system for delicate or expensive goods,
+                such as medicine, food, or fragile equipment, while
+                they are being transported.
+            </p>
+
+            <h3>How the System Works: Abstract</h3>
+
+            <ul>
+                <li>
+                    <strong>Hub-and-Spoke Setup:</strong>
+                    The central hub is a Gateway device, and the outer
+                    points are smaller sensor tags placed on cargo pallets.
+                </li>
+
+                <li>
+                    <strong>Tag Nodes:</strong>
+                    Small ESP32 boards sit on the pallets.
+                    Each tag uses:
+                    <ul>
+                        <li>DHT11 sensor to check temperature and humidity.</li>
+                        <li>ADXL345 accelerometer to detect bumps, shocks, or drops.</li>
                     </ul>
-                </div>
-                <div class="req-box">
-                    <h3>Software Stack</h3>
-                    <ul class="clean-list">
-                        <li>Arduino IDE (Firmware compilation environment)</li>
-                        <li>Espressif ESP32 Core Plugin (Board Manager expansion)</li>
-                        <li>Adafruit IO Arduino Library (Cloud MQTT broker)</li>
-                        <li>Adafruit IO Web Dashboard Backend</li>
-                    </ul>
-                </div>
+                </li>
+
+                <li>
+                    <strong>Gateway Node:</strong>
+                    Another ESP32 acts as the gateway. It receives
+                    information from the tag nodes and sends readings
+                    over Wi-Fi to Adafruit IO.
+                </li>
+
+                <li>
+                    <strong>Cloud Dashboard:</strong>
+                    Fleet managers can view live readings, receive
+                    alerts, and send commands to turn on a cooling
+                    fan or alarm.
+                </li>
+            </ul>
+
+            <div class="highlight">
+                <strong>One-Sentence Summary:</strong>
+                This is a smart cargo-monitoring system where sensors
+                check temperature and impacts, while a central ESP32
+                sends data to an online dashboard.
             </div>
+
         </section>
 
-        <!-- Section 5: Expected Deliverables -->
-        <section id="deliverables">
-            <h2><span>05.</span> Expected Project Deliverables</h2>
-            <div class="deliverable-item">
-                <span class="check-icon">&#10003;</span>
-                <div>
-                    <strong>Multi-Node Wireless Prototype:</strong> A fully functional multi-node wireless mesh prototype operating on 2.4GHz RF bands (BLE + Wi-Fi).
-                </div>
-            </div>
-            <div class="deliverable-item">
-                <span class="check-icon">&#10003;</span>
-                <div>
-                    <strong>Edge-Computing Alert Index:</strong> Real-time local fault detection that prints immediate warnings via the Arduino Serial Monitor upon high impact or overheating.
-                </div>
-            </div>
-            <div class="deliverable-item">
-                <span class="check-icon">&#10003;</span>
-                <div>
-                    <strong>Cloud-Hosted Control Dashboard:</strong> An Adafruit IO dashboard featuring visual temperature gauges, impact history line graphs, and a global remote toggle switch to actuate peripheral safety hardware.
-                </div>
-            </div>
+        
+        <section id="problem" class="content-section">
+
+            <h2>Section 3: Problem Statement</h2>
+
+            <p>
+                Medicine, food, and fragile goods can spoil or break
+                during shipping, causing significant losses for
+                businesses.
+            </p>
+
+            <p>
+                Current tracking systems often monitor the vehicle
+                cabin or only one location in a truck, so they may
+                miss temperature differences or drops affecting
+                individual pallets.
+            </p>
+
+            <p>
+                This creates a need for an affordable, multi-sensor
+                system that monitors each load closely and sends
+                live updates to the cloud.
+            </p>
+
         </section>
 
-        <!-- Section 6: Bill of Materials -->
-        <section id="bom">
-            <h2><span>06.</span> Bill of Materials (BOM) & Budget</h2>
-            <div class="table-wrapper">
+    
+        <section id="working" class="content-section">
+
+            <h2>Section 4: Working Principle</h2>
+
+            <ol class="steps">
+
+                <li>
+                    <strong>Read the cargo sensors:</strong>
+                    The first ESP32 checks temperature using the
+                    DHT11 and movement or shocks using the ADXL345.
+                </li>
+
+                <li>
+                    <strong>Send a Bluetooth message:</strong>
+                    It sends a small message over Bluetooth Low
+                    Energy (BLE).
+                </li>
+
+                <li>
+                    <strong>Check for danger:</strong>
+                    The second ESP32 receives the Bluetooth message
+                    and checks whether temperature or impact has
+                    passed safe limits.
+                </li>
+
+                <li>
+                    <strong>Send data to the cloud:</strong>
+                    The gateway uses Wi-Fi to send data to Adafruit IO.
+                    Managers can view live charts and control a
+                    cooling fan or buzzer through a relay.
+                </li>
+
+            </ol>
+
+        </section>
+
+        
+        <section id="requirements" class="content-section">
+
+            <h2>Section 5: Hardware and Software Requirements</h2>
+
+            <h3>Hardware Components</h3>
+
+            <ul>
+                <li>2 × ESP32 Development Boards</li>
+                <li>1 × DHT11 or DHT22 Temperature and Humidity Sensor</li>
+                <li>1 × ADXL345 3-Axis Digital Accelerometer</li>
+                <li>1 × 5V Relay Module or DC Cooling Fan / Buzzer</li>
+                <li>Breadboard</li>
+                <li>Jumper wires</li>
+                <li>Micro-USB cables</li>
+            </ul>
+
+            <h3>Software Stack</h3>
+
+            <ul>
+                <li>Arduino IDE</li>
+                <li>Espressif ESP32 Core</li>
+                <li>Adafruit IO Arduino Library</li>
+                <li>Adafruit IO Web Dashboard</li>
+            </ul>
+
+        </section>
+
+        
+        <section id="deliverables" class="content-section">
+
+            <h2>Section 6: Expected Project Deliverables</h2>
+
+            <ul>
+                <li>
+                    A functional multi-node wireless prototype.
+                </li>
+
+                <li>
+                    An alert system that prints warnings in the
+                    Arduino Serial Monitor when high impact or
+                    overheating is detected.
+                </li>
+
+                <li>
+                    An Adafruit IO Dashboard featuring temperature
+                    gauges, line graphs, and a remote toggle switch
+                    for controlling safety systems.
+                </li>
+            </ul>
+
+        </section>
+
+        
+        <section id="budget" class="content-section">
+
+            <h2>Bill of Materials and Estimated Budget</h2>
+
+            <div class="table-wrap">
+
                 <table>
+
                     <thead>
                         <tr>
                             <th>Component Name</th>
-                            <th>Qty</th>
-                            <th>Purpose in the Fleet Project</th>
-                            <th>Estimated Local Price (RWF)</th>
+                            <th>Quantity</th>
+                            <th>Purpose</th>
+                            <th>Estimated Price (RWF)</th>
                         </tr>
                     </thead>
+
                     <tbody>
+
                         <tr>
-                            <td><strong>ESP32 Development Board</strong></td>
+                            <td>ESP32 Development Board</td>
                             <td>2</td>
-                            <td>1 for Tag Node (Sensor Reader/Broadcaster)<br>1 for Gateway Node (Receiver/Cloud Link)</td>
-                            <td>31,000 RWF<br><small>(~15,500 RWF each)</small></td>
+                            <td>Sensor node and gateway node</td>
+                            <td>31,000</td>
                         </tr>
+
                         <tr>
-                            <td><strong>DHT11 Temperature Sensor</strong></td>
+                            <td>DHT11 Temperature Sensor</td>
                             <td>1</td>
-                            <td>Monitors cold chain storage environment safety thresholds</td>
-                            <td>4,000 RWF</td>
+                            <td>Monitors temperature and humidity</td>
+                            <td>4,000</td>
                         </tr>
+
                         <tr>
-                            <td><strong>ADXL345 Accelerometer</strong></td>
+                            <td>ADXL345 Accelerometer</td>
                             <td>1</td>
-                            <td>Tracks 3-axis kinetic impact and box drops via I2C</td>
-                            <td>4,500 RWF</td>
+                            <td>Detects movement and impacts</td>
+                            <td>4,500</td>
                         </tr>
+
                         <tr>
-                            <td><strong>Solderless Breadboard</strong></td>
+                            <td>Solderless Breadboard</td>
                             <td>1</td>
-                            <td>Allows temporary prototype sensor testing without soldering</td>
-                            <td>4,500 RWF</td>
+                            <td>Connects electronic components</td>
+                            <td>4,500</td>
                         </tr>
+
                         <tr>
-                            <td><strong>Jumper Wires (M-to-M / M-to-F)</strong></td>
-                            <td>1 Pack</td>
-                            <td>Routes electrical lines between sensors and the ESP32</td>
-                            <td>3,000 RWF</td>
+                            <td>Jumper Wires</td>
+                            <td>1 pack</td>
+                            <td>Connects the components</td>
+                            <td>3,000</td>
                         </tr>
+
                         <tr>
-                            <td><strong>Micro-USB Cables</strong></td>
+                            <td>Micro-USB Cables</td>
                             <td>2</td>
-                            <td>Connects both ESP32 units to a power source or laptop</td>
-                            <td>4,000 RWF<br><small>(~2,000 RWF each)</small></td>
+                            <td>Power and programming</td>
+                            <td>4,000</td>
                         </tr>
-                        <tr class="total-row">
-                            <td colspan="3">TOTAL ESTIMATED BUDGET</td>
+
+                        <tr class="total">
+                            <td colspan="3">Total Estimated Budget</td>
                             <td>51,000 RWF</td>
                         </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
 
-            <div class="budget-notes">
-                <h3>Budget Notes for Presentation</h3>
-                <ul>
-                    <li><strong>Cost Efficiency:</strong> At roughly 51,000 RWF, this prototype demonstrates an enterprise hardware architecture for a fraction of the cost of industrial tracking systems.</li>
-                    <li><strong>Component Availability:</strong> All listed microcontrollers and electronic modules can be sourced directly from electronics component retailers in downtown Kigali.</li>
-                </ul>
-            </div>
         </section>
+
+        <div class="closing-note">
+            <strong>Smarter monitoring. Safer deliveries.</strong>
+            <p>
+                Using affordable IoT technology to help protect
+                sensitive goods throughout the supply chain.
+            </p>
+        </div>
+
     </main>
 
-    <footer>
-        <p>&copy; 2026 Precious Kayihura &mdash; Multi-Node Fleet Telematics & Cold Chain Logistics Vault Proposal</p>
+    
+    <footer class="site-footer">
+        <p>Fleet Telematics and Cold Chain Logistics Vault</p>
+        <p>Prepared by the project group</p>
     </footer>
 
 </body>
 </html>
-
-
-
