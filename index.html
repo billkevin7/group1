@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<<<<<<< HEAD
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Fleet Telematics and Cold Chain IoT Project">
@@ -708,3 +709,965 @@
 
 </body>
 </html>
+=======
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student IoT prototype for fleet telematics and cold-chain cargo monitoring using a single ESP32, automatic fan/heater control, and Adafruit IO.">
+  <title>Fleet Telematics &amp; Cold Chain | IoT Prototype</title>
+  <style>
+/* =========================================
+   FLEET TELEMATICS & COLD CHAIN PROJECT
+   Main stylesheet
+   ========================================= */
+
+:root {
+  --navy: #0b1830;
+  --navy-soft: #132744;
+  --blue: #176b87;
+  --teal: #16b8a6;
+  --teal-light: #dff8f3;
+  --ink: #1c2b3d;
+  --muted: #64748b;
+  --line: #e4ebf1;
+  --paper: #ffffff;
+  --page: #f4f7fb;
+  --shadow: 0 14px 38px rgba(15, 35, 58, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* Hero */
+.hero {
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: white;
+  padding: 76px max(6vw, 24px);
+  background:
+    radial-gradient(circle at 82% 28%, rgba(22, 184, 166, .22), transparent 24%),
+    radial-gradient(circle at 70% 100%, rgba(23, 107, 135, .38), transparent 38%),
+    linear-gradient(120deg, #09172d 0%, #102b49 58%, #0e5367 100%);
+}
+
+.hero-content {
+  width: min(850px, 100%);
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow,
+.strip-label {
+  display: inline-block;
+  color: #5ee2d0;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.hero h1 {
+  max-width: 780px;
+  margin: 15px 0 14px;
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  font-weight: 850;
+}
+
+.hero h1 span {
+  color: #55dbc9;
+}
+
+.hero-description {
+  max-width: 650px;
+  margin: 0;
+  color: #d3e2ef;
+  font-size: clamp(1rem, 2vw, 1.16rem);
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 28px;
+  padding: 12px 19px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: .92rem;
+  font-weight: 700;
+  background: rgba(255,255,255,.08);
+  transition: .2s ease;
+}
+
+.hero-link:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  transform: translateY(-2px);
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(105, 226, 213, .2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 430px;
+  height: 430px;
+  right: 7%;
+  top: 4%;
+}
+
+.orbit-two {
+  width: 300px;
+  height: 300px;
+  right: 12%;
+  top: 18%;
+}
+
+.hero-chip {
+  position: absolute;
+  z-index: 1;
+  padding: 9px 14px;
+  border: 1px solid rgba(120, 235, 221, .3);
+  border-radius: 8px;
+  color: #baf8ed;
+  background: rgba(7, 27, 47, .7);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+}
+
+.chip-one { right: 17%; top: 31%; }
+.chip-two { right: 5%; bottom: 24%; }
+
+/* Navigation */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8, 23, 43, .96);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  width: min(1180px, 92%);
+  min-height: 66px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  flex: 0 0 auto;
+  color: white;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.brand span { color: #55dbc9; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nav-links a {
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: #d7e4ee;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 650;
+  transition: .2s ease;
+}
+
+.nav-links a:hover {
+  color: white;
+  background: rgba(255,255,255,.1);
+}
+
+/* Main layout */
+main {
+  width: min(1120px, 91%);
+  margin: 42px auto 70px;
+}
+
+.intro-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 28px;
+  padding: 23px 27px;
+  border: 1px solid #d9eee9;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #e8faf5, #f4fbff);
+}
+
+.intro-strip div {
+  display: grid;
+  gap: 2px;
+}
+
+.intro-strip .strip-label {
+  color: #168b7d;
+  font-size: .67rem;
+}
+
+.intro-strip strong {
+  color: #123c4b;
+  font-size: 1.18rem;
+}
+
+.intro-strip p {
+  max-width: 440px;
+  margin: 0;
+  color: #557080;
+  font-size: .9rem;
+}
+
+.content-section {
+  margin: 22px 0;
+  padding: clamp(23px, 4vw, 38px);
+  border: 1px solid rgba(220, 230, 239, .9);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 88px;
+}
+
+.content-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+  color: #123e56;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.content-section h2::before {
+  content: "";
+  width: 5px;
+  height: 27px;
+  flex: 0 0 5px;
+  border-radius: 8px;
+  background: linear-gradient(var(--teal), var(--blue));
+}
+
+.content-section h3 {
+  margin: 27px 0 8px;
+  color: #17627a;
+  font-size: 1.08rem;
+}
+
+.content-section h3:first-of-type {
+  margin-top: 18px;
+}
+
+.content-section p {
+  margin: 10px 0 15px;
+  color: #46586b;
+}
+
+.content-section ul,
+.content-section ol {
+  padding-left: 24px;
+  color: #46586b;
+}
+
+.content-section li {
+  margin: 9px 0;
+  padding-left: 3px;
+}
+
+.content-section li::marker {
+  color: #159d91;
+  font-weight: 800;
+}
+
+.content-section strong {
+  color: #1b3449;
+}
+
+/* Group members */
+.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: member;
+}
+
+.members li {
+  counter-increment: member;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid #e3edf2;
+  border-radius: 9px;
+  color: #263e50;
+  background: #f7fafc;
+  font-size: .92rem;
+  font-weight: 750;
+}
+
+.members li::before {
+  content: counter(member, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 8px;
+  color: #087e79;
+  background: #ddf7f1;
+  font-size: .75rem;
+  font-weight: 900;
+}
+
+/* Highlight summary */
+.highlight {
+  margin-top: 24px;
+  padding: 19px 21px;
+  border: 1px solid #c9eee6;
+  border-left: 4px solid var(--teal);
+  border-radius: 9px;
+  color: #285466;
+  background: #effbf8;
+}
+
+.highlight strong {
+  color: #087e79;
+}
+
+/* Block Diagram */
+.diagram-box {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #dbe8f0;
+  border-radius: 12px;
+  background: #f7fbfe;
+}
+
+.diagram-title {
+  margin: 0 0 16px;
+  color: #123e56;
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.diagram-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: 14px;
+  align-items: center;
+}
+
+.diagram-col {
+  display: grid;
+  gap: 12px;
+}
+
+.diag-node {
+  position: relative;
+  padding: 14px 15px;
+  border: 1px solid #cfe0ea;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 6px 18px rgba(15, 35, 58, 0.05);
+}
+
+.diag-node strong {
+  display: block;
+  color: #123e56;
+  font-size: .92rem;
+}
+
+.diag-node span {
+  display: block;
+  margin-top: 3px;
+  color: #55697d;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.diag-node.core {
+  border: 2px solid var(--teal);
+  background: linear-gradient(160deg, #0b1830, #133b52);
+}
+
+.diag-node.core strong {
+  color: #64e0cb;
+}
+
+.diag-node.core span {
+  color: #d8eef7;
+}
+
+.diag-node.cloud {
+  border-top: 4px solid var(--blue);
+}
+
+.diag-node.fan {
+  border-left: 4px solid #0284c7;
+}
+
+.diag-node.heater {
+  border-left: 4px solid #ea580c;
+}
+
+.diag-arrow {
+  text-align: center;
+  color: #0f8a7e;
+  font-size: .82rem;
+  font-weight: 800;
+}
+
+/* Working steps */
+.steps {
+  list-style: none;
+  counter-reset: workstep;
+  padding: 0 !important;
+}
+
+.steps li {
+  counter-increment: workstep;
+  position: relative;
+  min-height: 58px;
+  margin: 14px 0;
+  padding: 14px 17px 14px 62px;
+  border: 1px solid #e6edf2;
+  border-radius: 9px;
+  background: #fbfdfe;
+}
+
+.steps li::before {
+  content: counter(workstep);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(135deg, #138e91, #176b87);
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+/* Thermal Control Cards */
+.thermal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.thermal-card {
+  padding: 16px 18px;
+  border: 1px solid #e2ecf2;
+  border-radius: 10px;
+  background: #f8fbfd;
+}
+
+.thermal-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .95rem;
+}
+
+.thermal-card.hot {
+  border-top: 4px solid #0284c7;
+}
+
+.thermal-card.cold {
+  border-top: 4px solid #ea580c;
+}
+
+.thermal-card.safe {
+  border-top: 4px solid var(--teal);
+}
+
+.thermal-card span {
+  font-size: .88rem;
+  color: #526578;
+}
+
+/* Budget table */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  min-width: 690px;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: white;
+  background: #123e56;
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .02em;
+}
+
+td {
+  color: #506174;
+  font-size: .9rem;
+}
+
+tbody tr:nth-child(even) { background: #f7fafc; }
+tbody tr:hover { background: #effaf8; }
+
+.total td {
+  color: #087e79;
+  background: #e5f8f3 !important;
+  font-weight: 850;
+  font-size: 1rem;
+}
+
+/* Closing message and footer */
+.closing-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 34px;
+  padding: 22px 25px;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(110deg, #102d49, #116579);
+}
+
+.closing-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  color: #083b43;
+  background: #64e0cb;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.closing-note strong { color: white; }
+.closing-note p {
+  margin: 2px 0 0;
+  color: #d2e5eb;
+  font-size: .9rem;
+}
+
+.site-footer {
+  padding: 28px 20px;
+  color: #b9cbd8;
+  background: #08172b;
+  text-align: center;
+  font-size: .85rem;
+}
+
+.site-footer p { margin: 0; }
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .diagram-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .diag-arrow {
+    transform: rotate(90deg);
+    margin: 2px 0;
+  }
+}
+
+@media (max-width: 850px) {
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 0 10px;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+  }
+
+  .nav-links a {
+    padding: 7px 8px;
+    font-size: .78rem;
+  }
+
+  .hero-orbit,
+  .hero-chip { opacity: .45; }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 390px;
+    padding: 60px 23px;
+  }
+
+  .hero h1 {
+    font-size: 2.55rem;
+  }
+
+  .hero-orbit,
+  .hero-chip { display: none; }
+
+  main {
+    width: min(94%, 1120px);
+    margin-top: 22px;
+  }
+
+  .intro-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 19px;
+  }
+
+  .content-section {
+    margin: 15px 0;
+    padding: 21px 18px;
+    border-radius: 11px;
+  }
+
+  .content-section h2 {
+    font-size: 1.22rem;
+  }
+
+  .members {
+    grid-template-columns: 1fr;
+  }
+
+  .steps li {
+    padding: 13px 13px 13px 54px;
+  }
+
+  .closing-note {
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">SMART LOGISTICS • IoT PROTOTYPE</span>
+      <h1>Fleet Telematics <span>&amp; Cold Chain</span></h1>
+      <p class="hero-description">An all-in-one cargo monitoring and climate-protection prototype powered by a single ESP32, automatic fan and heater control, and the Adafruit IO Cloud Platform.</p>
+      <a class="hero-link" href="#introduction">Explore the project <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+    <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+    <div class="hero-chip chip-one" aria-hidden="true">SINGLE ESP32 + WI-FI</div>
+    <div class="hero-chip chip-two" aria-hidden="true">FAN &amp; HEATER CONTROL</div>
+  </header>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#">FLEET<span>VAULT</span></a>
+      <div class="nav-links">
+        <a href="#members">Group Members</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#objectives">Objectives &amp; Abstract</a>
+        <a href="#problem">Problem</a>
+        <a href="#working">Working Principle</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#budget">Budget</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="intro-strip">
+      <div><span class="strip-label">PROTOTYPE OVERVIEW</span><strong>Protecting every pallet, every mile.</strong></div>
+      <p>Monitor cargo conditions, automatically balance heat and cold, and detect shocks during transportation.</p>
+    </div>
+
+    <section id="members" class="content-section">
+      <h2>Group Members</h2>
+      <ol class="members">
+        <li>Mugisha Bill Kevin</li>
+        <li>Precious Kayihura</li>
+        <li>Rachel Umuhoza</li>
+        <li>Iradukunda Deborah</li>
+        <li>Ishimwe Germaine</li>
+        <li>Thierry Uwumuremyi</li>
+      </ol>
+    </section>
+
+    <section id="introduction" class="content-section">
+      <h2>Section 1: Introduction</h2>
+
+      <p>Transportation is an important part of our daily lives because it helps move goods such as food and other valuable products from one place to another. However, some of these products need special care during transportation. For example fresh food can be damaged when exposed to extreme heat or freezing cold, while fragile products can break because of strong movements, shocks, or accidental drops.</p>
+
+      <p>Our project, <strong>Fleet Telematics and Cold Chain Logistics Vault using ESP32 and IOT Cloud Platform</strong>, is designed to solve this problem using Internet of Things (IoT) .</p>
+
+      <p>In simple terms, our system works like a smart climate and security guard inside a cargo vault. A single <strong>ESP32 microcontroller</strong> connects directly to temperature,humidity and movement sensors to monitor the condition of the goods, detects sudden impacts or drops, and automatically regulates the storage temperature.</p>
+
+      <p>When the temperature becomes too hot, the ESP32 automatically turns on a <strong>cooling fan</strong>. When the cold becomes too high (risk of freezing), the ESP32 turns on a <strong>heater</strong> to warm the cargo back to a safe range. At the same time, it sends live readings over Wi-Fi to the <strong> IOT Cloud Dashboard</strong> so fleet managers can monitor cargo and control the fan or heater remotely from a phone or computer.</p>
+
+      <p>The main purpose of this prototype is to protect sensitive goods, prevent spoilage and freezing losses, improve transportation safety, and provide simple remote monitoring while cargo is on the move.</p>
+
+      <div class="highlight"><strong>In simple words:</strong> Our prototype uses one ESP32 board to check cargo temperature and impacts. When it gets too warm, a cooling fan turns on; when the cold gets too high, a heater turns on—while sending live updates to an online dashboard.</div>
+    </section>
+
+    <section id="objectives" class="content-section">
+      <h2>Section 2: Objectives and Abstract</h2>
+      <h3>The Main Objective</h3>
+      <p>The main goal is to build a compact, functional tracking and active climate-protection prototype for delicate or expensive goods—such as medicine fresh food, or fragile equipment—during transportation.</p>
+
+      <h3>How the Prototype Works: Abstract</h3>
+      <ul>
+        <li><strong> ESP32 Control Unit:</strong> One ESP32 board handles sensor monitoring, automatic fan and heater switching, and Wi-Fi cloud communication in a single compact prototype.</li>
+        <li><strong>Environmental &amp; Impact Sensing:</strong>
+          <ul>
+            <li>A <strong>DHT11 sensor</strong> monitors the surrounding temperature and humidity inside the vault.</li>
+            <li>An <strong>ADXL345 accelerometer</strong> detects sudden bumps, shocks, or accidental drops.</li>
+          </ul>
+        </li>
+        <li><strong>Automatic Cooling &amp; Heating (2-Channel Relay):</strong> The ESP32 checks incoming temperature readings against safe limits and switches a <strong>cooling fan</strong> or <strong>heater</strong> automatically whenever the cargo becomes too warm or too cold.</li>
+        <li><strong>Cloud Dashboard and Remote Control:</strong> Over Wi-Fi, the ESP32 uploads live data to the <strong>IOT Cloud Dashboard</strong> so managers can view charts, receive alerts, and manually control the fan or heater from anywhere.</li>
+      </ul>
+      <div class="highlight"><strong>One-Sentence Summary:</strong> This is a smart cargo-monitoring and climate-control prototype where a single ESP32 checks temperature and impacts, automatically runs a fan or heater to keep goods safe, and streams live updates to an online dashboard.</div>
+    </section>
+
+    <section id="problem" class="content-section">
+      <h2>Section 3: Problem Statement</h2>
+      <p> fresh food, and fragile goods can spoil from overheating, freeze when cold levels become too extreme, or break from rough handling during shipping. Basic tracking devices often only log data passively and cannot automatically adjust cargo temperature. This creates a need for a simple, low-cost Wi-Fi prototype that monitors temperature and shocks in real time, automatically activates a fan or heater when needed, and sends live updates to the cloud.</p>
+    </section>
+
+    <section id="working" class="content-section">
+      <h2>Section 4: Working Principle</h2>
+
+      <div class="diagram-box" aria-label="System Block Diagram">
+        <p class="diagram-title">System Block Diagram (Single-ESP32 Prototype)</p>
+        <div class="diagram-flow">
+          <div class="diagram-col">
+            <div class="diag-node">
+              <strong>DHT11 Sensor</strong>
+              <span>Temperature &amp; Humidity (GPIO 4)</span>
+            </div>
+            <div class="diag-node">
+              <strong>ADXL345 Sensor</strong>
+              <span>3-Axis Shock / Drop (I2C: GPIO 21 / 22)</span>
+            </div>
+          </div>
+
+          <div class="diag-arrow" aria-hidden="true">Reads Data &rarr;</div>
+
+          <div class="diagram-col">
+            <div class="diag-node core">
+              <strong>ESP32 Controller</strong>
+              <span>Checks 2&deg;C&ndash;8&deg;C limits, shock alerts &amp; Wi-Fi</span>
+            </div>
+          </div>
+
+          <div class="diagram-col">
+            <div class="diag-node fan">
+              <strong>Relay CH1 &rarr; Cooling Fan</strong>
+              <span>GPIO 26 &bull; ON when too hot (&gt; 8&deg;C)</span>
+            </div>
+            <div class="diag-node heater">
+              <strong>Relay CH2 &rarr; Heater</strong>
+              <span>GPIO 27 &bull; ON when cold is high (&lt; 2&deg;C)</span>
+            </div>
+            <div class="diag-node cloud">
+              <strong>Wi-Fi &rarr; IoT Dashboard</strong>
+              <span>Live charts, alerts &amp; remote control</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li><strong>Read the cargo sensors:</strong> The ESP32 continuously reads temperature and humidity from the DHT11 sensor and measures 3-axis movement or drops from the ADXL345 accelerometer.</li>
+        <li><strong>Check temperature limits:</strong> The ESP32 compares the live temperature against the safe cold-chain range (2°C to 8°C) and checks the accelerometer for hard shocks.</li>
+        <li><strong>Control Fan &amp; Heater automatically:</strong> If the temperature rises above 8°C, the ESP32 triggers the 2-channel relay to turn on the <strong>Cooling Fan</strong>. If the cold gets too high (below 2°C), it turns on the <strong>Heater</strong> so goods do not freeze.</li>
+        <li><strong>Upload live telemetry to the cloud:</strong> The ESP32 sends temperature, humidity, shock alerts, and fan/heater status over Wi-Fi to Adafruit IO, where managers can view gauges and override the fan or heater remotely.</li>
+      </ol>
+
+      <div class="thermal-grid">
+        <div class="thermal-card hot">
+          <strong>High Temperature (&gt; 8°C)</strong>
+          <span>Cooling Fan turns ON automatically; Heater stays OFF.</span>
+        </div>
+        <div class="thermal-card safe">
+          <strong>Safe Cargo Zone (2°C – 8°C)</strong>
+          <span>Both Fan and Heater stay OFF to save power.</span>
+        </div>
+        <div class="thermal-card cold">
+          <strong>High Cold / Freeze Risk (&lt; 2°C)</strong>
+          <span>Heater turns ON automatically; Cooling Fan stays OFF.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements" class="content-section">
+      <h2>Section 5: Hardware and Software Requirements (BOM)</h2>
+      <h3>Hardware Components</h3>
+      <ul>
+        <li>1 × ESP32 Development Board (Main Sensor, Relay &amp; Wi-Fi Controller)</li>
+        <li>1 × DHT11 or DHT22 Temperature and Humidity Sensor</li>
+        <li>1 × ADXL345 3-Axis Digital Accelerometer</li>
+        <li>1 × 2-Channel 5V Relay Module</li>
+        <li>1 × DC Cooling Fan &amp; 1 × Compact Heating Element / Heater Pad</li>
+        <li>Breadboard, jumper wires, and Micro-USB cable</li>
+      </ul>
+      <h3>Software Stack</h3>
+      <ul>
+        <li>Arduino IDE (firmware compilation environment)</li>
+        <li>Espressif ESP32 Core (Wi-Fi board support)</li>
+        <li>Adafruit IO Arduino Library (cloud connection)</li>
+        <li>IOT Web Dashboard</li>
+      </ul>
+    </section>
+
+    <section id="deliverables" class="content-section">
+      <h2>Section 6: Expected Project Deliverables</h2>
+      <ul>
+        <li>A functional single-ESP32 Wi-Fi prototype integrating environmental sensing, shock detection, and cloud telemetry.</li>
+        <li>An automated dual-relay climate controller that activates a <strong>cooling fan</strong> during high heat and a <strong>heater</strong> when cold levels become too high, while logging alerts in the Arduino Serial Monitor.</li>
+        <li>A cloud-hosted <strong>Adafruit IO Dashboard</strong> featuring temperature gauges, impact graphs, and remote switches to monitor and control the fan and heater from anywhere.</li>
+      </ul>
+    </section>
+
+    <section id="budget" class="content-section">
+      <h2>Bill of Materials (BOM) and Estimated Budget</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component Name</th>
+              <th>Quantity</th>
+              <th>Purpose in the Fleet Project</th>
+              <th>Estimated Local Price (RWF)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ESP32 Development Board</td>
+              <td>1</td>
+              <td>Reads DHT11 &amp; ADXL345 sensors, controls the fan/heater relays, and connects to Wi-Fi/Adafruit IO.</td>
+              <td>15,500 RWF</td>
+            </tr>
+            <tr>
+              <td>DHT11 Temperature Sensor</td>
+              <td>1</td>
+              <td>Monitors the cold-chain storage environment and temperature safety limits.</td>
+              <td>4,000 RWF</td>
+            </tr>
+            <tr>
+              <td>ADXL345 Accelerometer</td>
+              <td>1</td>
+              <td>Tracks 3-axis movement and impacts, including box drops, via I2C.</td>
+              <td>4,500 RWF</td>
+            </tr>
+            <tr>
+              <td>2-Channel 5V Relay + Fan &amp; Heater</td>
+              <td>1 set</td>
+              <td>Switches the cooling fan on when too warm and the heater on when cold is too high.</td>
+              <td>12,000 RWF</td>
+            </tr>
+            <tr>
+              <td>Solderless Breadboard</td>
+              <td>1</td>
+              <td>Allows temporary prototype testing without soldering.</td>
+              <td>4,500 RWF</td>
+            </tr>
+            <tr>
+              <td>Jumper Wires (M-to-M / M-to-F)</td>
+              <td>1 pack</td>
+              <td>Connects the sensors, relays, and other components to the ESP32 board.</td>
+              <td>3,000 RWF</td>
+            </tr>
+            <tr>
+              <td>Micro-USB Cable</td>
+              <td>1</td>
+              <td>Connects the ESP32 unit to a power source or laptop.</td>
+              <td>2,000 RWF</td>
+            </tr>
+            <tr class="total">
+              <td colspan="3">Total Estimated Budget</td>
+              <td>45,500 RWF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <div class="closing-note"><span class="closing-icon">✓</span><div><strong>Smarter monitoring. Safer deliveries.</strong><p>Using affordable IoT technology to keep cargo at the right temperature throughout the supply chain.</p></div></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Fleet Telematics and Cold Chain Logistics Vault</p>
+    <p>Prepared by the project group</p>
+  </footer>
+</body>
+</html>
+>>>>>>> 1339015 (first)
